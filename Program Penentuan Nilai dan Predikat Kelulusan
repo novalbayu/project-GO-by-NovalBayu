@@ -1,0 +1,34 @@
+package main
+
+import "fmt"
+
+func main() {
+    var nilai int
+    fmt.Scan(&nilai)
+    
+    if nilai < 0 || nilai > 100 {
+        fmt.Println("Nilai tidak valid! Harus 0-100")
+        return
+    }
+    
+    var huruf string
+    var predikat string
+    
+    switch {
+    case nilai >= 85 && nilai <= 100:
+        huruf = "A"
+        predikat = "lulus dengan pujian"
+    case nilai >= 70 && nilai <= 84:
+        huruf = "B"
+        predikat = "lulus"
+    case nilai >= 55 && nilai <= 69 :
+        huruf = "C"
+        predikat = "lulus bersyarat"
+    case nilai >= 0 && nilai <= 54:
+        huruf = "D"
+        predikat = "tidak lulus"
+    }
+    
+    fmt.Println("Nilai: ", huruf)
+    fmt.Println("Predikat: ", predikat)
+}
