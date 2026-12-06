@@ -1,0 +1,1056 @@
+package main
+
+import (
+	"fmt"
+	"math/rand"
+)
+
+func main() {
+
+	type karakter struct {
+		hp      int
+		attack  int
+		defense int
+	}
+
+	type area struct {
+		name   string
+		musuh  string
+		bos    string
+		hadiah string
+	}
+
+	type inventory struct {
+		potion        int
+		healthPotion  int
+		greaterPotion int
+	}
+
+	type perlengkapan struct {
+		pedang  int
+		busur   int
+		perisai int
+	}
+
+	type shop struct {
+		pedang  int
+		busur   int
+		perisai int
+	}
+
+	type monster struct {
+		nama   string
+		hp     int
+		attack int
+		reward int
+	}
+
+	// area map
+	darkForest := area{
+		name:   "Dark Forest",
+		musuh:  "Goblin, Wolf",
+		bos:    "Forest Guardian",
+		hadiah: "Kristal Pertama",
+	}
+
+	abbondentvilage := area{
+		name:   "abbondentvilage",
+		musuh:  "skeleton, mummy",
+		bos:    "Undead Knight",
+		hadiah: "Kristal kedua",
+	}
+
+	ancientcave := area{
+		name:   "ancient cave",
+		musuh:  "troll, darkbeast",
+		bos:    "cave demon",
+		hadiah: "Kristal ketiga",
+	}
+	dragonastle := area{
+		name:   "dragon castle",
+		musuh:  "dragon guard",
+		bos:    "dramok",
+		hadiah: "1jt dolars",
+	}
+
+	// inventory
+	penyimpanan := inventory{
+		potion:        10,
+		healthPotion:  20,
+		greaterPotion: 50,
+	}
+
+	// perlengkapan
+	peralatan := perlengkapan{
+		pedang:  20,
+		busur:   15,
+		perisai: 10,
+	}
+
+	// shop
+	toko := shop{
+		pedang:  20,
+		busur:   15,
+		perisai: 20,
+	}
+
+	var menu, pilihan string
+	game := true
+
+	// main menu
+	for game {
+
+		fmt.Println("\n==============================")
+		fmt.Println("     THE CURSED KINGDOM")
+		fmt.Println("==============================")
+
+		fmt.Println("1. MULAI GAME")
+		fmt.Println("2. EXIT GAME")
+
+		fmt.Print("Masukkan pilihan: ")
+		fmt.Scan(&menu)
+
+		if menu != "1" && menu != "2" {
+			fmt.Println("pilihan tidak valid!")
+		}
+
+		switch menu {
+		case "1":
+
+			// bikin karakter
+			fmt.Println("\n=== PILIH KESATRIA ===")
+			fmt.Println("1. Warrior")
+			fmt.Println("2. Mage")
+			fmt.Println("3. Paladin")
+			fmt.Println("4. Assassin")
+			fmt.Print("Pilihan: ")
+			fmt.Scan(&pilihan)
+
+			var pemain karakter
+
+			switch pilihan {
+			case "1":
+				warrior := karakter{
+					hp:      120,
+					attack:  20,
+					defense: 15,
+				}
+				pemain = warrior
+			case "2":
+				mage := karakter{
+					hp:      80,
+					attack:  30,
+					defense: 20,
+				}
+				pemain = mage
+			case "3":
+				paladin := karakter{
+					hp:      100,
+					attack:  25,
+					defense: 30,
+				}
+				pemain = paladin
+			case "4":
+				assassin := karakter{
+					hp:      90,
+					attack:  35,
+					defense: 10,
+				}
+				pemain = assassin
+
+			default:
+				fmt.Println("Class ini belum dibuat.")
+				continue
+			}
+
+			// statistik
+			damage := pemain.attack + peralatan.pedang + peralatan.busur
+			defense := pemain.defense + peralatan.perisai
+
+			fmt.Println("\n=== STATISTIK KARAKTER ===")
+			fmt.Println("HP       :", pemain.hp)
+			fmt.Println("Damage   :", damage)
+			fmt.Println("Defense  :", defense)
+
+			// pilih map
+			fmt.Println("\n=== PILIH DUNIA ===")
+			fmt.Println("1. Dark Forest        Mudah")
+			fmt.Println("2. Abandoned Village  Menengah")
+			fmt.Println("3. Ancient Cave       Sulit")
+			fmt.Println("4. Dragon Castle      Final")
+			fmt.Print("Pilihan: ")
+			fmt.Scan(&pilihan)
+
+			if pilihan != "1" && pilihan != "2" && pilihan != "3" && pilihan != "4" {
+				fmt.Println("Area ini belum dibuat.")
+				continue
+			}
+
+			choice := pilihan
+			//lawan := pilihan
+
+			// MAP DARKFOREST
+
+			switch choice {
+			case "1":
+				fmt.Println("\nSelamat datang di", darkForest.name)
+
+				areaAktif := true
+
+				// AREA MENU
+				for areaAktif {
+					fmt.Println("\n=== MENU AREA ===")
+					fmt.Println("1. Kingdom Hub")
+					fmt.Println("2. Explore Area")
+					fmt.Println("3. Kembali ke Main Menu")
+					fmt.Print("Pilihan: ")
+					fmt.Scan(&pilihan)
+
+					switch pilihan {
+					case "1":
+						hubAktif := true
+
+						// kingdom hub menu
+						for hubAktif {
+							fmt.Println("\n===== KINGDOM HUB =====")
+							fmt.Println("1. Lihat Status")
+							fmt.Println("2. Lihat Inventory")
+							fmt.Println("3. Mengunjungi Shop")
+							fmt.Println("4. Explore Area")
+							fmt.Println("5. Kembali")
+							fmt.Print("Pilihan: ")
+							fmt.Scan(&pilihan)
+
+							switch pilihan {
+							case "1":
+								fmt.Println("\n=== STATUS KARAKTER ===")
+								fmt.Println("HP      :", pemain.hp)
+								fmt.Println("Damage  :", damage)
+								fmt.Println("Defense :", defense)
+							case "2":
+								fmt.Println("\n=== INVENTORY ===")
+								fmt.Println("Potion         :", penyimpanan.potion)
+								fmt.Println("Health Potion  :", penyimpanan.healthPotion)
+								fmt.Println("Greater Potion :", penyimpanan.greaterPotion)
+							case "3":
+								fmt.Println("\n=== SHOP ===")
+								fmt.Println("1. Pedang  +", toko.pedang)
+								fmt.Println("2. Busur   +", toko.busur)
+								fmt.Println("3. Perisai +", toko.perisai)
+
+								fmt.Print("\nUpgrade perlengkapan? (y/n): ")
+								fmt.Scan(&pilihan)
+
+								if pilihan == "y" {
+									damage += toko.pedang + toko.busur
+									defense += toko.perisai
+									fmt.Println("\nPerlengkapan berhasil di-upgrade!")
+									fmt.Println("Damage  :", damage)
+									fmt.Println("Defense :", defense)
+								} else if pilihan == "n" {
+									fmt.Println("Selamat bermain kembali!")
+								}
+							case "4":
+								fmt.Println("\nKamu mulai menjelajahi Dark Forest...")
+								fmt.Println("Musuh di area ini: ", abbondentvilage.musuh)
+								fmt.Println("Fitur Random Encounter.\n")
+
+								angka := rand.Intn(10) + 1
+								var musuh monster
+								adamusuh := false
+								switch {
+								case angka >= 1 && angka <= 5:
+									musuh = monster{
+										nama:   "Goblin",
+										hp:     30,
+										attack: 8,
+										reward: 20,
+									}
+									adamusuh = true
+									fmt.Println("=== DETAIL MUSUH ANDA ===")
+									fmt.Println("musuh anda: ", musuh.nama)
+									fmt.Println("Hp: ", musuh.hp)
+									fmt.Println("attack: ", musuh.attack)
+									fmt.Println("reward: ", musuh.reward)
+
+								case angka >= 6 && angka <= 8:
+									musuh = monster{
+										nama:   "Wolf",
+										hp:     40,
+										attack: 10,
+										reward: 25,
+									}
+									adamusuh = true
+									fmt.Println("=== DETAIL MUSUH ANDA ===")
+									fmt.Println("musuh anda: ", musuh.nama)
+									fmt.Println("Hp: ", musuh.hp)
+									fmt.Println("attack: ", musuh.attack)
+									fmt.Println("reward: ", musuh.reward)
+
+								case angka == 9:
+									musuh = monster{
+										nama:   "Forest Guardian",
+										hp:     100,
+										attack: 20,
+										reward: 100,
+									}
+									adamusuh = true
+									fmt.Println("=== DETAIL MUSUH ANDA ===")
+									fmt.Println("musuh anda: ", musuh.nama)
+									fmt.Println("Hp: ", musuh.hp)
+									fmt.Println("attack: ", musuh.attack)
+									fmt.Println("reward: ", musuh.reward)
+								default:
+									fmt.Println("Tidak ada monster!")
+								}
+								if adamusuh {
+									fmt.Print("\n=== MEMULAI BATTLE SISTEM ===\n")
+									fmt.Println("Apakah anda mau lawan musuh tersebut (y/n)")
+									lawan := ""
+									fmt.Scan(&lawan)
+
+									if lawan == "y" {
+										fmt.Println("serangggg")
+										fmt.Println("\n=== STATUS KARAKTER ANDA ===")
+										fmt.Println("HP      :", pemain.hp)
+										fmt.Println("Damage  :", damage)
+										fmt.Println("Defense :", defense)
+										fmt.Println("\n=== DETAIL MUSUH ANDA ===")
+										fmt.Println("musuh anda: ", musuh.nama)
+										fmt.Println("Hp: ", musuh.hp)
+										fmt.Println("attack: ", musuh.attack)
+										fmt.Println("reward: ", musuh.reward)
+
+										lawan := ""
+										fmt.Println("apakah anda ingin melawan (y/n)")
+										fmt.Scan(&lawan)
+
+										if lawan == "y" {
+											kabur := false
+											for pemain.hp > 0 && musuh.hp > 0 && !kabur {
+												fmt.Println("\n===== MENU BATTLE =====")
+												fmt.Println("1. Attack")
+												fmt.Println("2. Defend")
+												fmt.Println("3. Use Potion")
+												fmt.Println("4. Run")
+												fmt.Print("Pilih aksi: ")
+
+												var pilihan int
+												fmt.Scan(&pilihan)
+
+												switch pilihan {
+												case 1:
+													fmt.Println("\nKamu menyerang: ", musuh.nama)
+													musuh.hp = musuh.hp - damage
+													fmt.Println("\nDamage diberikan: ", damage)
+													fmt.Println("MUsuh hp: ", musuh.hp)
+												case 2:
+													fmt.Println("\nkamu bersiap untuk bertahan!")
+													defense = defense + 10
+												case 3:
+													fmt.Println("kamu menggunakan potion!")
+													pemain.hp = pemain.hp + penyimpanan.greaterPotion
+													fmt.Println("hp sekarang: ", pemain.hp)
+												case 4:
+													fmt.Println("\nkabur aja dulu wkwkkwkwkwk")
+													fmt.Println("akhirnya bisa kabur wkwkkw")
+													kabur = true
+												default:
+													fmt.Println("Pilihan tidak valid!!")
+												}
+
+												if musuh.hp <= 0 {
+													fmt.Println("\nKAMU MENANGGGG!!!")
+													fmt.Println("reward diperoleh: ", musuh.reward)
+													break
+												}
+												fmt.Println("\ngiliran musuh", musuh.nama, "menyerang")
+												seranganmusuh := musuh.attack - pemain.defense
+												if seranganmusuh < 0 {
+													seranganmusuh = 0
+												}
+
+												pemain.hp = pemain.hp - seranganmusuh
+
+												fmt.Println("Damage diterima:", seranganmusuh)
+												fmt.Println("HP kamu tersisa:", pemain.hp)
+
+												if pemain.hp <= 0 {
+													fmt.Print("\nNT KAMUUU KALAHHH ")
+													break
+												}
+											}
+										} else if lawan == "n" {
+											fmt.Println("kamu menghindari pertarungan!")
+										} else {
+											fmt.Println("\nPilihan tidak valid")
+										}
+
+										fmt.Println("Pertandingan sedang berlangsung")
+
+									} else if lawan == "n" {
+										fmt.Println("Kamu menghindari pertarungan!")
+									} else {
+										fmt.Println("pilihan tidak valid!")
+									}
+								}
+							case "5":
+								hubAktif = false
+							default:
+								fmt.Println("Pilihan tidak valid!")
+							}
+						}
+					case "2":
+						fmt.Println("\nKamu menjelajahi", darkForest.name)
+						fmt.Println("Musuh di area ini:", darkForest.musuh)
+						fmt.Println("Random Encounter belum dibuat.")
+					case "3":
+						areaAktif = false
+					default:
+						fmt.Println("Pilihan tidak valid!")
+					}
+				}
+
+				// MAP ABBONDENTVILLAGE
+			case "2":
+				fmt.Println("\nSelamat datang di", abbondentvilage.name)
+
+				areaAktif := true
+
+				for areaAktif {
+					fmt.Println("\n=== MENU AREA ===")
+					fmt.Println("1. Kingdom Hub")
+					fmt.Println("2. Explore Area")
+					fmt.Println("3. Kembali ke Main Menu")
+					fmt.Print("Pilihan: ")
+					fmt.Scan(&pilihan)
+
+					switch pilihan {
+					case "1":
+						hubAktif := true
+
+						for hubAktif {
+							fmt.Println("\n===== KINGDOM HUB =====")
+							fmt.Println("1. Lihat Status")
+							fmt.Println("2. Lihat Inventory")
+							fmt.Println("3. Mengunjungi Shop")
+							fmt.Println("4. Explore Area")
+							fmt.Println("5. Kembali")
+							fmt.Print("Pilihan: ")
+							fmt.Scan(&pilihan)
+
+							switch pilihan {
+							case "1":
+								fmt.Println("\n=== STATUS KARAKTER ===")
+								fmt.Println("HP      :", pemain.hp)
+								fmt.Println("Damage  :", damage)
+								fmt.Println("Defense :", defense)
+							case "2":
+								fmt.Println("\n=== INVENTORY ===")
+								fmt.Println("Potion         :", penyimpanan.potion)
+								fmt.Println("Health Potion  :", penyimpanan.healthPotion)
+								fmt.Println("Greater Potion :", penyimpanan.greaterPotion)
+							case "3":
+								fmt.Println("\n=== SHOP ===")
+								fmt.Println("1. Pedang  +", toko.pedang)
+								fmt.Println("2. Busur   +", toko.busur)
+								fmt.Println("3. Perisai +", toko.perisai)
+
+								fmt.Print("\nUpgrade perlengkapan? (y/n): ")
+								fmt.Scan(&pilihan)
+
+								if pilihan == "y" {
+									damage += toko.pedang + toko.busur
+									defense += toko.perisai
+									fmt.Println("\nPerlengkapan berhasil di-upgrade!")
+									fmt.Println("Damage  :", damage)
+									fmt.Println("Defense :", defense)
+								} else if pilihan == "n" {
+									fmt.Println("Selamat bermain kembali!")
+								}
+							case "4":
+								fmt.Println("\nKamu mulai menjelajahi Dark Forest...")
+								fmt.Println("Musuh di area ini:", abbondentvilage.musuh)
+								fmt.Println("Fitur Random Encounter belum dibuat.\n")
+
+								angka := rand.Intn(10) + 1
+								var musuh monster
+								adamusuh := false
+								switch {
+								case angka >= 1 && angka <= 5:
+									musuh = monster{
+										nama:   "skeleton, mumy",
+										hp:     15,
+										attack: 10,
+										reward: 30,
+									}
+									adamusuh = true
+									fmt.Println("=== DETAIL MUSUH ANDA ===")
+									fmt.Println("musuh anda: ", musuh.nama)
+									fmt.Println("Hp: ", musuh.hp)
+									fmt.Println("attack: ", musuh.attack)
+									fmt.Println("Reward: ", musuh.reward)
+								case angka >= 6 && angka <= 8:
+									musuh = monster{
+										nama:   "skeleton",
+										hp:     20,
+										attack: 15,
+										reward: 20,
+									}
+									adamusuh = true
+									fmt.Println("=== DETAIL MUSUH ANDA ===")
+									fmt.Println("Musuh anda: ", musuh.nama)
+									fmt.Println("Hp: ", musuh.hp)
+									fmt.Println("Attack: ", musuh.attack)
+									fmt.Println("reward: ", musuh.reward)
+								case angka == 9:
+									musuh = monster{
+										nama:   "Undead Knight",
+										hp:     150,
+										attack: 50,
+										reward: 150,
+									}
+									adamusuh = true
+									fmt.Println("=== DETAIL MUSUH ANDA ===")
+									fmt.Println("Musuh anda: ", musuh.nama)
+									fmt.Println("Hp: ", musuh.hp)
+									fmt.Println("Attack: ", musuh.attack)
+									fmt.Println("reward: ", musuh.reward)
+								default:
+									fmt.Println("tidak ada monster!!")
+								}
+								if adamusuh {
+									fmt.Print("\n=== MEMULAI BATTLE SISTEM ===\n")
+									fmt.Println("Apakah anda mau lawan musuh tersebut (y/n)")
+									lawan := ""
+									fmt.Scan(&lawan)
+
+									if lawan == "y" {
+										fmt.Println("serangggg")
+										fmt.Println("\n=== STATUS KARAKTER ANDA ===")
+										fmt.Println("HP      :", pemain.hp)
+										fmt.Println("Damage  :", damage)
+										fmt.Println("Defense :", defense)
+										fmt.Println("\n=== DETAIL MUSUH ANDA ===")
+										fmt.Println("musuh anda: ", musuh.nama)
+										fmt.Println("Hp: ", musuh.hp)
+										fmt.Println("attack: ", musuh.attack)
+										fmt.Println("reward: ", musuh.reward)
+
+										lawan := ""
+										fmt.Println("apakah anda mau melawan (y/n)")
+										fmt.Scan(&lawan)
+
+										if lawan == "y" {
+											kabur := false
+											for pemain.hp > 0 && musuh.hp > 0 && !kabur {
+												fmt.Println("\n===== MENU BATTLE =====")
+												fmt.Println("1. Attack")
+												fmt.Println("2. Defend")
+												fmt.Println("3. Use Potion")
+												fmt.Println("4. Run")
+												fmt.Print("Pilih aksi: ")
+
+												var pilihan int
+												fmt.Scan(&pilihan)
+
+												switch pilihan {
+												case 1:
+													fmt.Println("\nKamu menyerang: ", musuh.nama)
+													musuh.hp = musuh.hp - damage
+													fmt.Println("\nDamage diberikan: ", damage)
+													fmt.Println("Musuh hp: ", musuh.hp)
+												case 2:
+													fmt.Println("\nkamu bersiap untuk bertahan")
+													defense = defense + 10
+												case 3:
+													fmt.Println("kamu menggunakan potion!")
+													pemain.hp = pemain.hp + penyimpanan.greaterPotion
+													fmt.Println("Hp sekarang: ", pemain.hp)
+												case 4:
+													fmt.Println("\nkaburrr")
+													kabur = true
+												default:
+													fmt.Println("pilian tidak valid!")
+												}
+
+												if musuh.hp <= 0 {
+													fmt.Println("\nSELAMAT KAMU MENANG")
+													fmt.Println("reward diperoleh: ", musuh.reward)
+													break
+												}
+												fmt.Println("\ngiliran musuh", musuh.nama, "menyerang")
+												seranganmusuh := musuh.attack - pemain.defense
+												if seranganmusuh < 0 {
+													seranganmusuh = 0
+												}
+												pemain.hp = pemain.hp - seranganmusuh
+
+												fmt.Println("Damage diterima: ", seranganmusuh)
+												fmt.Println("Hp kamu tersisa: ", pemain.hp)
+
+												if pemain.hp <= 0 {
+													fmt.Println("\nnt kamu kalah brok")
+												}
+											}
+										} else if lawan == "n" {
+											fmt.Println("kamu menghindari pertarungan")
+										} else {
+											fmt.Println("\npilihan tidak valid")
+										}
+										fmt.Println("pertandingan sedang berlangsung")
+
+										fmt.Println("pertandingan sedang berlangsung")
+									} else if lawan == "n" {
+										fmt.Println("kamu menghindari pertarungan!")
+									} else {
+										fmt.Println("pilihan tidak valid!!")
+									}
+
+								}
+							case "5":
+								hubAktif = false
+							default:
+								fmt.Println("pilihan tidak valid")
+							}
+						}
+					case "2":
+						fmt.Println("\nKamu menjelajahi", abbondentvilage.name)
+						fmt.Println("musuh di area ini: ", abbondentvilage.musuh)
+						fmt.Println("Random encounter belum dibuat")
+					case "3":
+						areaAktif = false
+					default:
+						fmt.Println("pilihan tidak valid!!")
+					}
+				}
+			//	ANCIENT CAVE
+			case "3":
+				fmt.Println("\nSelamat datang di", ancientcave.name)
+
+				areaAktif := true
+
+				for areaAktif {
+					fmt.Println("\n=== MENU AREA ===")
+					fmt.Println("1. Kingdom Hub")
+					fmt.Println("2. Explore Area")
+					fmt.Println("3. Kembali ke Main Menu")
+					fmt.Print("Pilihan: ")
+					fmt.Scan(&pilihan)
+
+					switch pilihan {
+					case "1":
+						hubAktif := true
+
+						for hubAktif {
+							fmt.Println("\n===== KINGDOM HUB =====")
+							fmt.Println("1. Lihat Status")
+							fmt.Println("2. Lihat Inventory")
+							fmt.Println("3. Mengunjungi Shop")
+							fmt.Println("4. Explore Area")
+							fmt.Println("5. Kembali")
+							fmt.Print("Pilihan: ")
+							fmt.Scan(&pilihan)
+
+							switch pilihan {
+							case "1":
+								fmt.Println("\n=== STATUS KARAKTER ===")
+								fmt.Println("HP      :", pemain.hp)
+								fmt.Println("Damage  :", damage)
+								fmt.Println("Defense :", defense)
+							case "2":
+								fmt.Println("\n=== INVENTORY ===")
+								fmt.Println("Potion         :", penyimpanan.potion)
+								fmt.Println("Health Potion  :", penyimpanan.healthPotion)
+								fmt.Println("Greater Potion :", penyimpanan.greaterPotion)
+							case "3":
+								fmt.Println("\n=== SHOP ===")
+								fmt.Println("1. Pedang  +", toko.pedang)
+								fmt.Println("2. Busur   +", toko.busur)
+								fmt.Println("3. Perisai +", toko.perisai)
+
+								fmt.Print("\nUpgrade perlengkapan? (y/n): ")
+								fmt.Scan(&pilihan)
+
+								if pilihan == "y" {
+									damage += toko.pedang + toko.busur
+									defense += toko.perisai
+									fmt.Println("\nPerlengkapan berhasil di-upgrade!")
+									fmt.Println("Damage  :", damage)
+									fmt.Println("Defense :", defense)
+								} else if pilihan == "n" {
+									fmt.Println("Selamat bermain kembali!")
+								}
+							case "4":
+								fmt.Println("\nKamu mulai menjelajahi Dark Forest...")
+								fmt.Println("Musuh di area ini:", ancientcave.musuh)
+								fmt.Println("Fitur Random Encounter belum dibuat.\n")
+
+								angka := rand.Intn(10) + 1
+								var musuh monster
+								adamusuh := false
+								switch {
+								case angka >= 1 && angka <= 5:
+									musuh = monster{
+										nama:   "troll, darkbeast",
+										hp:     30,
+										attack: 40,
+										reward: 50,
+									}
+									adamusuh = true
+									fmt.Println("=== DETAIL MUSUH ANDA ===")
+									fmt.Println("musuh anda: ", musuh.nama)
+									fmt.Println("Hp: ", musuh.hp)
+									fmt.Println("attack: ", musuh.attack)
+									fmt.Println("Reward: ", musuh.reward)
+								case angka >= 6 && angka <= 8:
+									musuh = monster{
+										nama:   "troll",
+										hp:     30,
+										attack: 30,
+										reward: 40,
+									}
+									adamusuh = true
+									fmt.Println("=== DETAIL MUSUH ANDA ===")
+									fmt.Println("Musuh anda: ", musuh.nama)
+									fmt.Println("Hp: ", musuh.hp)
+									fmt.Println("Attack: ", musuh.attack)
+									fmt.Println("reward: ", musuh.reward)
+								case angka == 9:
+									musuh = monster{
+										nama:   "Undead Knight",
+										hp:     300,
+										attack: 100,
+										reward: 200,
+									}
+									adamusuh = true
+									fmt.Println("=== DETAIL MUSUH ANDA ===")
+									fmt.Println("Musuh anda: ", musuh.nama)
+									fmt.Println("Hp: ", musuh.hp)
+									fmt.Println("Attack: ", musuh.attack)
+									fmt.Println("reward: ", musuh.reward)
+								default:
+									fmt.Println("tidak ada monster!!")
+								}
+								if adamusuh {
+									fmt.Print("\n=== MEMULAI BATTLE SISTEM ===\n")
+									fmt.Println("Apakah anda mau lawan musuh tersebut (y/n)")
+									lawan := ""
+									fmt.Scan(&lawan)
+
+									if lawan == "y" {
+										fmt.Println("serangggg")
+										fmt.Println("\n=== STATUS KARAKTER ANDA ===")
+										fmt.Println("HP      :", pemain.hp)
+										fmt.Println("Damage  :", damage)
+										fmt.Println("Defense :", defense)
+										fmt.Println("\n=== DETAIL MUSUH ANDA ===")
+										fmt.Println("musuh anda: ", musuh.nama)
+										fmt.Println("Hp: ", musuh.hp)
+										fmt.Println("attack: ", musuh.attack)
+										fmt.Println("reward: ", musuh.reward)
+
+										lawan := ""
+										fmt.Println("apakah anda mau melawan (y/n)")
+										fmt.Scan(&lawan)
+
+										if lawan == "y" {
+											kabur := false
+											for pemain.hp > 0 && musuh.hp > 0 && !kabur {
+												fmt.Println("\n===== MENU BATTLE =====")
+												fmt.Println("1. Attack")
+												fmt.Println("2. Defend")
+												fmt.Println("3. Use Potion")
+												fmt.Println("4. Run")
+												fmt.Print("Pilih aksi: ")
+
+												var pilihan int
+												fmt.Scan(&pilihan)
+
+												switch pilihan {
+												case 1:
+													fmt.Println("\nKamu menyerang: ", musuh.nama)
+													musuh.hp = musuh.hp - damage
+													fmt.Println("\nDamage diberikan: ", damage)
+													fmt.Println("Musuh hp: ", musuh.hp)
+												case 2:
+													fmt.Println("\nkamu bersiap untuk bertahan")
+													defense = defense + 10
+												case 3:
+													fmt.Println("kamu menggunakan potion!")
+													pemain.hp = pemain.hp + penyimpanan.greaterPotion
+													fmt.Println("Hp sekarang: ", pemain.hp)
+												case 4:
+													fmt.Println("\nkaburrr")
+													kabur = true
+												default:
+													fmt.Println("pilian tidak valid!")
+												}
+
+												if musuh.hp <= 0 {
+													fmt.Println("\nSELAMAT KAMU MENANG")
+													fmt.Println("reward diperoleh: ", musuh.reward)
+													break
+												}
+												fmt.Println("\ngiliran musuh", musuh.nama, "menyerang")
+												seranganmusuh := musuh.attack - pemain.defense
+												if seranganmusuh < 0 {
+													seranganmusuh = 0
+												}
+												pemain.hp = pemain.hp - seranganmusuh
+
+												fmt.Println("Damage diterima: ", seranganmusuh)
+												fmt.Println("Hp kamu tersisa: ", pemain.hp)
+
+												if pemain.hp <= 0 {
+													fmt.Println("\nnt kamu kalah brok")
+												}
+											}
+										} else if lawan == "n" {
+											fmt.Println("kamu menghindari pertarungan")
+										} else {
+											fmt.Println("\npilihan tidak valid")
+										}
+										fmt.Println("pertandingan sedang berlangsung")
+
+										fmt.Println("pertandingan sedang berlangsung")
+									} else if lawan == "n" {
+										fmt.Println("kamu menghindari pertarungan!")
+									} else {
+										fmt.Println("pilihan tidak valid!!")
+									}
+
+								}
+							case "5":
+								hubAktif = false
+							default:
+								fmt.Println("pilihan tidak valid")
+							}
+						}
+					case "2":
+						fmt.Println("\nKamu menjelajahi", ancientcave.name)
+						fmt.Println("musuh di area ini: ", ancientcave.musuh)
+						fmt.Println("Random encounter belum dibuat")
+					case "3":
+						areaAktif = false
+					default:
+						fmt.Println("pilihan tidak valid!!")
+					}
+				}
+			// DRAGON CASTLE
+			case "4":
+				fmt.Println("\nSelamat datang di", dragonastle.name)
+
+				areaAktif := true
+
+				for areaAktif {
+					fmt.Println("\n=== MENU AREA ===")
+					fmt.Println("1. Kingdom Hub")
+					fmt.Println("2. Explore Area")
+					fmt.Println("3. Kembali ke Main Menu")
+					fmt.Print("Pilihan: ")
+					fmt.Scan(&pilihan)
+
+					switch pilihan {
+					case "1":
+						hubAktif := true
+
+						for hubAktif {
+							fmt.Println("\n===== KINGDOM HUB =====")
+							fmt.Println("1. Lihat Status")
+							fmt.Println("2. Lihat Inventory")
+							fmt.Println("3. Mengunjungi Shop")
+							fmt.Println("4. Explore Area")
+							fmt.Println("5. Kembali")
+							fmt.Print("Pilihan: ")
+							fmt.Scan(&pilihan)
+
+							switch pilihan {
+							case "1":
+								fmt.Println("\n=== STATUS KARAKTER ===")
+								fmt.Println("HP      :", pemain.hp)
+								fmt.Println("Damage  :", damage)
+								fmt.Println("Defense :", defense)
+							case "2":
+								fmt.Println("\n=== INVENTORY ===")
+								fmt.Println("Potion         :", penyimpanan.potion)
+								fmt.Println("Health Potion  :", penyimpanan.healthPotion)
+								fmt.Println("Greater Potion :", penyimpanan.greaterPotion)
+							case "3":
+								fmt.Println("\n=== SHOP ===")
+								fmt.Println("1. Pedang  +", toko.pedang)
+								fmt.Println("2. Busur   +", toko.busur)
+								fmt.Println("3. Perisai +", toko.perisai)
+
+								fmt.Print("\nUpgrade perlengkapan? (y/n): ")
+								fmt.Scan(&pilihan)
+
+								if pilihan == "y" {
+									damage += toko.pedang + toko.busur
+									defense += toko.perisai
+									fmt.Println("\nPerlengkapan berhasil di-upgrade!")
+									fmt.Println("Damage  :", damage)
+									fmt.Println("Defense :", defense)
+								} else if pilihan == "n" {
+									fmt.Println("Selamat bermain kembali!")
+								}
+							case "4":
+								fmt.Println("\nKamu mulai menjelajahi Dark Forest...")
+								fmt.Println("Musuh di area ini:", dragonastle.musuh)
+								fmt.Println("Fitur Random Encounter belum dibuat.\n")
+
+								angka := rand.Intn(10) + 1
+								var musuh monster
+								adamusuh := false
+								switch {
+								case angka >= 1 && angka <= 5:
+									musuh = monster{
+										nama:   "dragon guard",
+										hp:     100,
+										attack: 200,
+										reward: 1000,
+									}
+									adamusuh = true
+									fmt.Println("=== DETAIL MUSUH ANDA ===")
+									fmt.Println("musuh anda: ", musuh.nama)
+									fmt.Println("Hp: ", musuh.hp)
+									fmt.Println("attack: ", musuh.attack)
+									fmt.Println("Reward: ", musuh.reward)
+								case angka >= 6 && angka <= 8:
+									musuh = monster{
+										nama:   "dragon guard",
+										hp:     100,
+										attack: 200,
+										reward: 500,
+									}
+									adamusuh = true
+									fmt.Println("=== DETAIL MUSUH ANDA ===")
+									fmt.Println("Musuh anda: ", musuh.nama)
+									fmt.Println("Hp: ", musuh.hp)
+									fmt.Println("Attack: ", musuh.attack)
+									fmt.Println("reward: ", musuh.reward)
+								case angka == 9:
+									musuh = monster{
+										nama:   "dragon prince",
+										hp:     500,
+										attack: 500,
+										reward: 10000,
+									}
+									adamusuh = true
+									fmt.Println("=== DETAIL MUSUH ANDA ===")
+									fmt.Println("Musuh anda: ", musuh.nama)
+									fmt.Println("Hp: ", musuh.hp)
+									fmt.Println("Attack: ", musuh.attack)
+									fmt.Println("reward: ", musuh.reward)
+								default:
+									fmt.Println("tidak ada monster!!")
+								}
+								if adamusuh {
+									fmt.Print("\n=== MEMULAI BATTLE SISTEM ===\n")
+									fmt.Println("Apakah anda mau lawan musuh tersebut (y/n)")
+									lawan := ""
+									fmt.Scan(&lawan)
+
+									if lawan == "y" {
+										fmt.Println("serangggg")
+										fmt.Println("\n=== STATUS KARAKTER ANDA ===")
+										fmt.Println("HP      :", pemain.hp)
+										fmt.Println("Damage  :", damage)
+										fmt.Println("Defense :", defense)
+										fmt.Println("\n=== DETAIL MUSUH ANDA ===")
+										fmt.Println("musuh anda: ", musuh.nama)
+										fmt.Println("Hp: ", musuh.hp)
+										fmt.Println("attack: ", musuh.attack)
+										fmt.Println("reward: ", musuh.reward)
+
+										lawan := ""
+										fmt.Println("apakah anda mau melawan (y/n)")
+										fmt.Scan(&lawan)
+
+										if lawan == "y" {
+											kabur := false
+											for pemain.hp > 0 && musuh.hp > 0 && !kabur {
+												fmt.Println("\n===== MENU BATTLE =====")
+												fmt.Println("1. Attack")
+												fmt.Println("2. Defend")
+												fmt.Println("3. Use Potion")
+												fmt.Println("4. Run")
+												fmt.Print("Pilih aksi: ")
+
+												var pilihan int
+												fmt.Scan(&pilihan)
+
+												switch pilihan {
+												case 1:
+													fmt.Println("\nKamu menyerang: ", musuh.nama)
+													musuh.hp = musuh.hp - damage
+													fmt.Println("\nDamage diberikan: ", damage)
+													fmt.Println("Musuh hp: ", musuh.hp)
+												case 2:
+													fmt.Println("\nkamu bersiap untuk bertahan")
+													defense = defense + 10
+												case 3:
+													fmt.Println("kamu menggunakan potion!")
+													pemain.hp = pemain.hp + penyimpanan.potion
+													fmt.Println("Hp sekarang: ", pemain.hp)
+												case 4:
+													fmt.Println("\nkaburrr")
+													kabur = true
+												default:
+													fmt.Println("pilian tidak valid!")
+												}
+
+												if musuh.hp <= 0 {
+													fmt.Println("\nSELAMAT KAMU MENANG")
+													fmt.Println("reward diperoleh: ", musuh.reward)
+													break
+												}
+												fmt.Println("\ngiliran musuh", musuh.nama, "menyerang")
+												seranganmusuh := musuh.attack - pemain.defense
+												if seranganmusuh < 0 {
+													seranganmusuh = 0
+												}
+												pemain.hp = pemain.hp - seranganmusuh
+
+												fmt.Println("Damage diterima: ", seranganmusuh)
+												fmt.Println("Hp kamu tersisa: ", pemain.hp)
+
+												if pemain.hp <= 0 {
+													fmt.Println("\nnt kamu kalah brok")
+												}
+											}
+										} else if lawan == "n" {
+											fmt.Println("kamu menghindari pertarungan")
+										} else {
+											fmt.Println("\npilihan tidak valid")
+										}
+										fmt.Println("pertandingan sedang berlangsung")
+
+										fmt.Println("pertandingan sedang berlangsung")
+									} else if lawan == "n" {
+										fmt.Println("kamu menghindari pertarungan!")
+									} else {
+										fmt.Println("pilihan tidak valid!!")
+									}
+
+								}
+							case "5":
+								hubAktif = false
+							default:
+								fmt.Println("pilihan tidak valid")
+							}
+						}
+					case "2":
+						fmt.Println("\nKamu menjelajahi", dragonastle.name)
+						fmt.Println("musuh di area ini: ", dragonastle.musuh)
+						fmt.Println("Random encounter belum dibuat")
+					case "3":
+						areaAktif = false
+					default:
+						fmt.Println("pilihan tidak valid!!")
+					}
+				}
+			}
+		}
+	}
+}
