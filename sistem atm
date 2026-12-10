@@ -1,0 +1,44 @@
+package main
+
+import "fmt"
+
+func main() {
+
+	var saldo, tambahsaldo int
+	var pilihan, belanja int
+
+	fmt.Println("masukan saldo dan pilihan anda")
+	fmt.Scan(&saldo)
+	fmt.Scan(&pilihan)
+
+	if pilihan < 0 || pilihan > 4{
+				fmt.Println("PIIHAN ANDA TIDAK VALID")
+			}
+
+	for pilihan > 0 && pilihan <= 4 {
+		switch {
+		case pilihan == 1:
+			fmt.Print("menambah saldo : ")
+			fmt.Scan(&tambahsaldo)
+			saldo = saldo + tambahsaldo
+			fmt.Println("saldo : ", saldo)
+			break
+		case pilihan == 2:
+			fmt.Print("saldo anda :", saldo)
+			break
+		case pilihan == 3:
+			fmt.Println("relacce")
+			replace := 5000
+			replace = saldo
+			fmt.Print("relace saldo : ", replace)
+			break
+		case pilihan == 4:
+			fmt.Println("kuranngi saldo")
+			fmt.Scan(&belanja)
+			saldo = saldo - belanja
+			fmt.Print("saldo anda : Rp", saldo)
+			break
+		}
+		break
+	}
+}
