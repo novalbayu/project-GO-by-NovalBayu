@@ -1,0 +1,55 @@
+package main
+
+import "fmt"
+
+func main(){
+	var opt, budget int64
+	fmt.Println("1. Nasi Goreng 15000")
+	fmt.Println("2. Ayam Geprek 12000")
+	fmt.Println("3. Ayam Geprek pedas 12000")
+	fmt.Println("4. Mie Goreng 14000")
+	fmt.Println("0. Tidak jadi beli")
+	fmt.Println("Masukkan menu dan uang awal")
+	fmt.Scan(&opt, &budget)
+	switch opt {
+	case 1:
+		if budget >= 15000{
+			fmt.Println("Membeli Nasi Goreng")
+			budget -= 15000
+		} else {
+			fmt.Println("Uang tidak cukup")
+		}
+	case 2, 3:
+		if budget >= 12000 && opt == 2{
+			fmt.Println("Membeli Ayam Geprek")
+			budget -= 12000
+		} else if budget < 12000 && opt == 2{
+			fmt.Println("Uang tidak cukup")
+		}
+		if budget >= 12000 && opt == 3{
+			fmt.Println("Membeli Ayam Geprek Pedas")
+			budget -= 12000
+		} else if budget < 12000 && opt == 3 {
+			fmt.Println("Uang tidak cukup")
+		}
+	case 3+1:
+		if budget >= 14000{
+			fmt.Println("Membeli Mie Goreng")
+			budget -= 14000
+		} else {
+			fmt.Println("Uang tidak cukup")
+		}
+	default: 
+		fmt.Println("Selamat datang kembali")
+	}
+	fmt.Println("Uang anda sisa", budget)
+
+	switch {
+	case budget >= 1000000:
+		fmt.Println("Terima kasih atas kunjungan anda")
+	case budget >= 100000:
+		fmt.Println("Terima kasih")
+	default:
+		fmt.Println("Makasih")
+	}
+}
