@@ -1,0 +1,27 @@
+package main
+
+import "fmt"
+
+func main() {
+
+	var suhuA, turun, suhuT, tahap int
+	
+	tahap = 0
+	fmt.Scan(&suhuA, &turun, &suhuT)
+
+	if turun <= 0{
+		fmt.Println("penurunan suhu harus lebih dari 0")
+		return
+	}
+
+	for done := false; !done; {
+		fmt.Scan(&turun)
+		suhuA = suhuA - turun
+		tahap++
+		fmt.Println("tahap", tahap, "suhu", suhuA)
+		if suhuA <= suhuT{
+			fmt.Println("pendinginan selesai dalam", tahap, "tahap")
+			break
+		}
+	}
+}
