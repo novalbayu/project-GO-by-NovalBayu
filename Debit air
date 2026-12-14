@@ -1,0 +1,30 @@
+package main
+
+import "fmt"
+
+func main() {
+
+	var volumeA, debit, kapasitas, menit int
+	
+	menit = 0
+
+	fmt.Scan(&volumeA, &debit, &kapasitas)
+	
+	for done := false; !done; {
+		
+
+		if debit <= 0  {
+			fmt.Println("eror input tidak valid")
+			break
+		}
+	
+		volumeA = volumeA + debit
+		menit++
+		
+		if volumeA >= kapasitas{
+			done = true
+		}
+	}
+
+	fmt.Println("tangki penuh dalam", menit, "menit", "volume akhir", volumeA)
+}
